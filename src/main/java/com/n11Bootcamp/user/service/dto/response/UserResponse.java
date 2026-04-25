@@ -1,9 +1,16 @@
 package com.n11Bootcamp.user.service.dto.response;
 
+import jakarta.persistence.Column;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 public record UserResponse(
-        Long id,
+        UUID id,
         String firstName,
         String lastName,
-        String email
+        String email,
+        String password,
+        LocalDateTime createdAt
 ) {
 }

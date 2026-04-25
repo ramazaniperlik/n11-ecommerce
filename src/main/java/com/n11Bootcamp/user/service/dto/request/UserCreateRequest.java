@@ -12,6 +12,9 @@ public record UserCreateRequest(
 
         @Email(message = "Email must be valid")
         @NotBlank(message = "Email is required")
-        String email
+        String email,
+
+        @NotBlank(message = "Password is required")
+        String password
 ) {
 }
