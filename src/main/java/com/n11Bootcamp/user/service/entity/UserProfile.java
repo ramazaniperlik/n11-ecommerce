@@ -1,5 +1,6 @@
 package com.n11Bootcamp.user.service.entity;
 
+import com.n11Bootcamp.user.service.entity.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,31 +14,33 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "users")
+@Table(name = "user_profiles")
 @Getter
 @Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
-public class User {
+public class UserProfile {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue
     private UUID id;
 
-    @Column(nullable = false, length = 100)
-    private String firstName;
+    @Column(nullable = false, unique = true)
+    private String keycloakUserId;
 
-    @Column(nullable = false, length = 100)
+    private String firstName;
     private String lastName;
 
-    @Column(nullable = false, unique = true, length = 150)
+    @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
-    private String password;
+    private String phoneNumber;
 
-    @CreatedDate
+    @Enumerated(EnumType.STRING)
+    private UserStatus status;
+
     private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
