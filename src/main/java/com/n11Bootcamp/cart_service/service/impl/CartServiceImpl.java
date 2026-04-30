@@ -1,8 +1,11 @@
 package com.n11Bootcamp.cart_service.service.impl;
 
+import com.n11Bootcamp.cart_service.client.ProductServiceClient;
 import com.n11Bootcamp.cart_service.dto.request.AddCartItemRequest;
+import com.n11Bootcamp.cart_service.dto.request.PatchCartItemQuantityRequest;
 import com.n11Bootcamp.cart_service.dto.request.UpdateCartItemRequest;
 import com.n11Bootcamp.cart_service.dto.response.CartResponse;
+import com.n11Bootcamp.cart_service.dto.response.ProductResponse;
 import com.n11Bootcamp.cart_service.entity.Cart;
 import com.n11Bootcamp.cart_service.entity.CartItem;
 import com.n11Bootcamp.cart_service.exception.ResourceNotFoundException;
@@ -25,11 +28,13 @@ public class CartServiceImpl implements CartService {
     private final CartRepository cartRepository;
     private final CartItemRepository cartItemRepository;
     private final CartMapper cartMapper;
+    private final ProductServiceClient productServiceClient;
 
     @Override
     @Transactional(readOnly = true)
     public CartResponse getCart(UUID userId) {
         Cart cart = getOrCreateActiveCart(userId);
+        cart.setItems(cartItemRepository.findAllByCartIdAndQuantityGreaterThan(cart.getId(), 0));
         return cartMapper.toCartResponse(cart);
     }
 
@@ -37,20 +42,19 @@ public class CartServiceImpl implements CartService {
     @Transactional
     public CartResponse addItem(UUID userId, AddCartItemRequest request) {
         Cart cart = getOrCreateActiveCart(userId);
+        ProductResponse product = productServiceClient.getProductById(request.getProductId());
 
         CartItem item = cartItemRepository.findByCartIdAndProductId(cart.getId(), request.getProductId())
-                .orElseGet(() -> {
-                    return CartItem.builder()
-                            .cart(cart)
-                            .productId(request.getProductId())
-                            .productNameSnapshot(request.getProductNameSnapshot())
-                            .productPriceSnapshot(request.getProductPriceSnapshot())
-                            .quantity(0)
-                            .build();
-                });
+                .orElseGet(() -> CartItem.builder()
+                        .cart(cart)
+                        .productId(request.getProductId())
+                        .productNameSnapshot(product.getName())
+                        .productPriceSnapshot(product.getPrice())
+                        .quantity(0)
+                        .build());
 
-        item.setProductNameSnapshot(request.getProductNameSnapshot());
-        item.setProductPriceSnapshot(request.getProductPriceSnapshot());
+        item.setProductNameSnapshot(product.getName());
+        item.setProductPriceSnapshot(product.getPrice());
         item.setQuantity(item.getQuantity() + request.getQuantity());
 
         cartItemRepository.save(item);
@@ -72,11 +76,22 @@ public class CartServiceImpl implements CartService {
 
     @Override
     @Transactional
-    public void deleteItem(UUID userId, UUID itemId) {
+    public CartResponse patchItemQuantity(UUID userId, UUID productId, PatchCartItemQuantityRequest request) {
         Cart cart = getActiveCart(userId);
-        CartItem item = cartItemRepository.findByIdAndCartId(itemId, cart.getId())
-                .orElseThrow(() -> new ResourceNotFoundException("Cart item not found: " + itemId));
-        cartItemRepository.delete(item);
+        CartItem item = cartItemRepository.findByCartIdAndProductId(cart.getId(), productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Cart item not found for productId: " + productId));
+
+        int current = item.getQuantity();
+        int amount = request.getAmount();
+
+        int next = switch (request.getOperation()) {
+            case INCREASE -> current + amount;
+            case DECREASE -> Math.max(0, current - amount);
+        };
+
+        item.setQuantity(next);
+        cartItemRepository.save(item);
+        return cartMapper.toCartResponse(cartRepository.findById(cart.getId()).orElseThrow());
     }
 
     @Override
