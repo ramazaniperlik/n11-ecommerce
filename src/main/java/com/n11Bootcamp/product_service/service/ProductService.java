@@ -4,16 +4,17 @@ import com.n11Bootcamp.product_service.dto.ProductRequest;
 import com.n11Bootcamp.product_service.dto.ProductResponse;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface ProductService {
 
     List<ProductResponse> getAllProducts();
 
-    ProductResponse getProductById(Long id);
+    ProductResponse getProductById(UUID id);
 
     ProductResponse createProduct(ProductRequest request);
 
-    ProductResponse updateProduct(Long id, ProductRequest request);
+    ProductResponse updateProduct(UUID id, ProductRequest request);
 
-    void deleteProduct(Long id);
+    void deleteProduct(UUID id);
 }
