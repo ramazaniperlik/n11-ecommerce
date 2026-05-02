@@ -15,6 +15,9 @@ public interface UserMapper {
     @Mapping(target = "email", source = "email")
     @Mapping(target = "firstName", source = "firstName")
     @Mapping(target = "lastName", source = "lastName")
+    @Mapping(target = "phoneNumber", source = "phoneNumber")
+    @Mapping(target = "address", source = "address")
     @Mapping(target = "status", constant = "ACTIVE")
-    UserProfile fromJwt(String keycloakUserId, String email, String firstName, String lastName);
+    UserProfile fromJwt(String keycloakUserId, String email, String firstName, String lastName,
+                        String phoneNumber, String address);
 }

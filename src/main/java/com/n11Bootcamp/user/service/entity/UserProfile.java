@@ -29,7 +29,7 @@ public class UserProfile {
     private UUID id;
 
     @Column(nullable = false, unique = true)
-    private String keycloakUserId;
+    private UUID keycloakUserId;
 
     private String firstName;
     private String lastName;
@@ -38,6 +38,8 @@ public class UserProfile {
     private String email;
 
     private String phoneNumber;
+
+    private String address;
 
     @Enumerated(EnumType.STRING)
     private UserStatus status;
