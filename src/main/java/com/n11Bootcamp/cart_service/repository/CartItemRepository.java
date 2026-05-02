@@ -11,5 +11,7 @@ public interface CartItemRepository extends JpaRepository<CartItem, UUID> {
 
     Optional<CartItem> findByCartIdAndProductId(UUID cartId, UUID productId);
 
+    java.util.List<CartItem> findAllByCartIdAndProductId(UUID cartId, UUID productId);
+
     java.util.List<CartItem> findAllByCartIdAndQuantityGreaterThan(UUID cartId, Integer quantity);
 }

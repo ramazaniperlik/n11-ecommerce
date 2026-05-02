@@ -10,7 +10,25 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface CartMapper {
-    CartResponse toCartResponse(Cart cart);
+    default CartResponse toCartResponse(Cart cart) {
+        return toCartResponse(cart, cart != null ? cart.getItems() : null);
+    }
+
+    default CartResponse toCartResponse(Cart cart, List<CartItem> items) {
+        if (cart == null) {
+            return null;
+        }
+
+        return CartResponse.builder()
+                .id(cart.getId())
+                .userId(cart.getUserId())
+                .status(cart.getStatus())
+                .totalPrice(cart.getTotalPrice())
+                .createdAt(cart.getCreatedAt())
+                .updatedAt(cart.getUpdatedAt())
+                .items(toCartItemResponseList(items))
+                .build();
+    }
 
     CartItemResponse toCartItemResponse(CartItem cartItem);
 
