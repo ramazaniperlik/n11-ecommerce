@@ -8,6 +8,7 @@ import com.n11Bootcamp.product_service.mapper.ProductMapper;
 import com.n11Bootcamp.product_service.repository.ProductRepository;
 import com.n11Bootcamp.product_service.service.ProductService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,8 +22,8 @@ public class ProductServiceImpl implements ProductService {
     private final ProductMapper productMapper;
 
     @Override
-    public List<ProductResponse> getAllProducts() {
-        return productRepository.findAll().stream()
+    public List<ProductResponse> getAllProducts(int page) {
+        return productRepository.findAll(PageRequest.of(page, 15)).stream()
                 .map(productMapper::toResponse)
                 .toList();
     }

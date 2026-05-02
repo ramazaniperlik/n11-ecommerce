@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface ProductService {
 
-    List<ProductResponse> getAllProducts();
+    List<ProductResponse> getAllProducts(int page);
 
     ProductResponse getProductById(UUID id);
 
