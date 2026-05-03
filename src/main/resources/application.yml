@@ -29,3 +29,8 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
+app:
+  product:
+    image-dir: product-images
+    image-base-url: /api/v1/products/images

@@ -39,4 +39,7 @@ public class Product {
 
     @Column(nullable = false)
     private Integer stock;
+
+    @Column(name = "image_path", length = 255)
+    private String imagePath;
 }
