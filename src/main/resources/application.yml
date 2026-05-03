@@ -32,6 +32,6 @@ eureka:
 
 services:
   user-service:
-    url: http://localhost:8081
+    url: http://USER-SERVICE
   cart-service:
-    url: http://localhost:8083
+    url: http://CART-SERVICE

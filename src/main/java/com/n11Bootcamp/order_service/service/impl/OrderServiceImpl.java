@@ -33,13 +33,6 @@ public class OrderServiceImpl implements OrderService {
     private final UserServiceClient userServiceClient;
     private final CartServiceClient cartServiceClient;
 
-
-    @Value("${services.user-service.url:http://localhost:8081}")
-    private String userServiceUrl;
-
-    @Value("${services.cart-service.url:http://localhost:8082}")
-    private String cartServiceUrl;
-
     @Override
     public OrderResponse createOrder(CreateOrderRequest request, String authorizationHeader) {
         UserResponse user = userServiceClient.getUserById(request.keycloakUserId(), authorizationHeader);
