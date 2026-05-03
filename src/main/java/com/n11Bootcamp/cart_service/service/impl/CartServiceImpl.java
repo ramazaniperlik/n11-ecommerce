@@ -49,6 +49,7 @@ public class CartServiceImpl implements CartService {
 
         item.setProductNameSnapshot(product.getName());
         item.setProductPriceSnapshot(product.getPrice());
+        item.setImageUrl(product.getImageUrl());
         item.setQuantity(item.getQuantity() + request.getQuantity());
 
         cartItemRepository.save(item);
@@ -140,6 +141,7 @@ public class CartServiceImpl implements CartService {
                     .productId(productId)
                     .productNameSnapshot(product.getName())
                     .productPriceSnapshot(product.getPrice())
+                    .imageUrl(product.getImageUrl())
                     .quantity(0)
                     .build();
         }

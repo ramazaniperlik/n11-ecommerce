@@ -15,6 +15,7 @@ public class CartItemResponse {
     private String productNameSnapshot;
     private BigDecimal productPriceSnapshot;
     private Integer quantity;
+    private String imageUrl;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

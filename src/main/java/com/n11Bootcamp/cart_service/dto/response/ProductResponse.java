@@ -11,5 +11,6 @@ import java.util.UUID;
 public class ProductResponse {
     private UUID id;
     private String name;
+    private String imageUrl;
     private BigDecimal price;
 }
