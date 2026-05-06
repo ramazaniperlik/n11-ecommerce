@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/e_commerce_n11
+    username: admin
+    password: Admin123.
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/n11_e_commerce
+
+  kafka:
+    bootstrap-servers: localhost:29092
+
+    admin:
+      auto-create: true
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 120000
+        request.timeout.ms: 30000
+
+    consumer:
+      group-id: order-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+
+server:
+  port: 8084
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+services:
+  user-service:
+    url: http://USER-SERVICE
+  cart-service:
+    url: http://CART-SERVICE
+
+app:
+  kafka:
+    topics:
+      order-created: order.created
+      payment-failed: payment.failed
+      payment-succeeded: payment.succeeded
+    outbox:
+      publish-fixed-delay-ms: 3000
