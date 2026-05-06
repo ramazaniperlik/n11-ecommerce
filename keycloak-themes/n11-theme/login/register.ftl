@@ -1,5 +1,5 @@
 <#import "template.ftl" as layout>
-<@layout.registrationLayout displayMessage=!messagesPerField.existsError('firstName','lastName','email','username','password','password-confirm') displayInfo=false; section>
+<@layout.registrationLayout displayMessage=!messagesPerField.existsError('firstName','lastName','email','username','password','password-confirm','phoneNumber','address') displayInfo=false; section>
   <#if section = "header">
     
   <#elseif section = "form">
@@ -58,6 +58,8 @@
               <input class="n11-input" type="text" id="lastName" name="lastName" value="${(register.formData.lastName!'')}" placeholder="Soyad" />
             </div>
 
+            <input class="n11-input" type="text" id="phoneNumber" name="phoneNumber" value="${(register.formData.phoneNumber!'')}" autocomplete="tel" placeholder="Cep Telefonu" />
+
             <input class="n11-input" type="email" id="email" name="email" value="${(register.formData.email!'')}" autocomplete="email" placeholder="E-posta" />
 
             <#if !realm.registrationEmailAsUsername>
@@ -66,7 +68,7 @@
 
             <input class="n11-input" type="password" id="password" name="password" autocomplete="new-password" placeholder="Şifre" />
             <input class="n11-input" type="password" id="password-confirm" name="password-confirm" autocomplete="new-password" placeholder="Şifre Tekrar" />
-
+            <input class="n11-input" type="text" id="address" name="address" value="${(register.formData.address!'')}" autocomplete="street-address" placeholder="Adres" />
             <label class="n11-row">
               <input type="checkbox" required />
               <span>Üyelik koşullarını ve kişisel verilerin işlenmesine ilişkin aydınlatma metnini kabul ediyorum.</span>
