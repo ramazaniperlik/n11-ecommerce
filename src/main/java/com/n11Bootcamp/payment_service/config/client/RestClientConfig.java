@@ -1,5 +1,6 @@
-package com.n11Bootcamp.payment_service.config;
+package com.n11Bootcamp.payment_service.config.client;
 
+import com.n11Bootcamp.payment_service.config.properties.OrderServiceProperties;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

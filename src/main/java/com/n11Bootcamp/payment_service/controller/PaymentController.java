@@ -16,6 +16,7 @@ public class PaymentController {
 
     private final PaymentService paymentService;
 
+    @Deprecated
     @PostMapping
     public ResponseEntity<CreatePaymentResponseDto> createPayment(
             @RequestHeader(HttpHeaders.AUTHORIZATION) String authorizationHeader,

@@ -1,4 +1,4 @@
-package com.n11Bootcamp.payment_service.config;
+package com.n11Bootcamp.payment_service.config.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
