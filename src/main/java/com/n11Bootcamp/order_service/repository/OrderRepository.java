@@ -9,4 +9,5 @@ import java.util.UUID;
 
 public interface OrderRepository extends JpaRepository<Order, UUID> {
     Optional<Order> findFirstByUserIdAndCartIdAndStatus(UUID userId, UUID cartId, OrderStatus status);
+    Optional<Order> findFirstByUserIdAndStatus(UUID userId, OrderStatus status);
 }

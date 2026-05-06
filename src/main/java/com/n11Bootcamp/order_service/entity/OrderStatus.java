@@ -2,5 +2,8 @@ package com.n11Bootcamp.order_service.entity;
 
 public enum OrderStatus {
     CREATED,
-    FAILED
+    PAYMENT_PENDING,
+    PAID,
+    PAYMENT_FAILED,
+    CANCELLED
 }
